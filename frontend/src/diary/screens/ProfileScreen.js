@@ -9,6 +9,7 @@ import { SettingCard, SettingSection } from '../components/SettingRow';
 import NotificationSetting from '../components/NotificationSetting';
 import AppLockSetting from '../components/AppLockSetting';
 import EditSetting from '../components/EditSetting';
+import SoundSetting from '../components/SoundSetting';
 import PinScreen from '../components/PinScreen';
 import AppLockReauth from '../components/AppLockReauth';
 import ActionToast from '../../shared/ActionToast';
@@ -366,6 +367,7 @@ export default function ProfileScreen({ guestImport = null, section = 'profile',
           {/* 게스트는 새로 켤 수 없다. 이미 켠 게스트는 끌 수 있게 끄기만 남긴다 */}
           {showLockSetting && <AppLockSetting compact={compact} locked={locked} readFailed={lockReadFailed} onRetry={reloadLock} canEnable={canEnableLock} onTurnOn={() => setPin({ mode: 'setup' })} onTurnOff={() => setPin({ mode: 'verify', next: 'off' })} onChange={() => setPin({ mode: 'verify', next: 'change' })} />}
           <EditSetting compact={compact} accountId={userId == null ? null : String(userId)} />
+          <SoundSetting compact={compact} />
           <AppInformation onCopyNotice={message => {
             setSettingsNotice(current => message ? { source: 'copy', message } : current?.source === 'copy' ? null : current);
           }} />

@@ -1,0 +1,1 @@
+{"name":"dio-audio-session","version":"1.0.0","description":"Tells DIO whether another app is already playing music, so background music stays quiet instead of playing over it","license":"MIT","private":true,"main":"index.js"}

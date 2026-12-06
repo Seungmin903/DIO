@@ -5,6 +5,8 @@
 *.png binary
 *.jpg binary
 *.ico binary
+*.m4a binary
+*.mp3 binary
 
 # Preserve original third-party notices and the byte-verified LGPL distribution.
 ai/handwriting/license-history/DMFont-NOTICE-v1.txt -text -whitespace
