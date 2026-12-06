@@ -56,6 +56,7 @@ import { parseSort, queryDiaries, sortMovedByCreated } from './src/diary/utils/l
 import { useLibraryView } from './src/diary/hooks/useLibraryView';
 import ProfileScreen from './src/diary/screens/ProfileScreen';
 import ProfileCropHost from './src/auth/ProfileCropHost';
+import BackgroundMusicHost from './src/shared/backgroundMusic/BackgroundMusicHost';
 import DecorationStudioScreen from './src/diary/screens/DecorationStudioScreen';
 import TrashScreen from './src/diary/screens/TrashScreen';
 import { GuestImportHost } from './src/diary/components/GuestImportDialog';
@@ -347,6 +348,8 @@ export default function App() {
       <HandwritingStudio />
       {/* 프로필 사진 자르기(동그라미 틀). 로그인 화면 · 프로필 수정 모두 쓰므로 앱 맨 위에 하나 둔다 */}
       <ProfileCropHost />
+      {/* 앱 전체 배경음악(한 곡 반복). 시작 화면(인트로)이 끝난 뒤 천천히 키운다(docs/background-music.md) */}
+      <BackgroundMusicHost ready={!booting} />
       {booting && <BootSplash onReady={hideSplash} onWritten={introWritten} onComplete={finishBoot} />}
     </SafeAreaProvider>
   );
