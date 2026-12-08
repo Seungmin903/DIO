@@ -1,0 +1,35 @@
+{
+  "title": "pen stroke.mp3",
+  "author": "sirrealist2",
+  "sourcePage": "https://freesound.org/people/sirrealist2/sounds/278193/",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "selectionSeconds": [
+    4.6,
+    5.0
+  ],
+  "inputFile": "pen-stroke-4.6-5.0.wav",
+  "inputSha256": "a44e399aeb8e435628d8a2da39f88e3e592d8aeae7f8f32b70f1604dd1b23d43",
+  "outputFile": "pen-stroke-extended-soft-end-1.54s.wav",
+  "outputSha256": "6b18c7e8a2afc6a46f00d0ebd98b6f2a91265b6c2778294d624988ee80bc2752",
+  "method": "Source-conditioned stochastic spectral texture synthesis in middle only, not an AI model",
+  "textureSampleSecondsWithinSelection": [
+    0.17,
+    0.34
+  ],
+  "syntheticMiddleSeconds": 1.35,
+  "crossfadeMs": 80,
+  "randomSeed": 278193,
+  "welchWindowSamples": 1024,
+  "welchOverlapSamples": 768,
+  "powerSmoothingBins": 5,
+  "preservedAttackSeconds": 0.19,
+  "preservedTailSeconds": 0.0,
+  "ending": "Original tail omitted; synthetic friction fades out over 80ms with cosine-squared envelope",
+  "outputDurationSeconds": 1.54,
+  "sampleRate": 44100,
+  "channels": 1,
+  "bitDepth": 16,
+  "middle40msRmsRangeDb": 2.63,
+  "appConnected": false
+}

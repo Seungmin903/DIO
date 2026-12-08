@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useReducer, useRef, useState } from 'react';
+import { buttonEffects } from '../../shared/soundEffects/buttonEffect';
 import { Modal, Pressable, StatusBar, StyleSheet, Text, TextInput, View, useWindowDimensions } from 'react-native';
 import { DEFAULT_PAPER_APPEARANCE, PAPER_BACKGROUNDS, normalizePaperAppearance } from '../../editor/templates/appearance.js';
 import { configuredPageIds } from '../../editor/templates/creation.js';
@@ -201,6 +202,7 @@ export default function DiaryCreateModal({ diary, onSubmit, onCancel, saving = f
       try { templateConfig = sectionsTemplateConfig(chosenSections, orientation); } catch (failure) { setError(failure.message); return; }
     }
     submitting.current = true;
+    if (!editing) buttonEffects.confirm('diary-create');
     // 저장이 끝나기 전에 화면이 닫혀도 불러온 PDF 쪽을 지우지 않게 먼저 표시하고, 실패하면 되돌린다.
     submitted.current = true;
     try {

@@ -194,8 +194,9 @@ export function createEraserSession(objects, radius = ERASER_RADIUS, mode = 'str
   // 입력 한 번마다 모든 획을 돌면 획 300개짜리 페이지에서 초당 수만 번이 된다 — 지우개가 지나는
   // 자리에 **닿을 수 있는 것만** 격자 색인으로 고른다. 획은 제스처 동안 바뀌지 않으므로 한 번만 만든다.
   const index = createBoxIndex(targets, target => target.bounds)
-  let finished = false
+  let finished = false, revision = 0
   return {
+    get revision() { return revision },
     move(from, to = from) {
       if (finished || ![from.x, from.y, to.x, to.y, radius].every(Number.isFinite) || radius < 0) return [...removed]
       const sweep = { left: Math.min(from.x, to.x) - radius, right: Math.max(from.x, to.x) + radius, top: Math.min(from.y, to.y) - radius, bottom: Math.max(from.y, to.y) + radius }
@@ -204,6 +205,7 @@ export function createEraserSession(objects, radius = ERASER_RADIUS, mode = 'str
         if (target.polygons.some(({ points, bounds }) => overlaps(sweep, bounds) && (inside(from, points) || inside(to, points)
           || points.some((p, i) => segmentDistance(from, to, p, points[(i + 1) % points.length]) <= radius)))) removed.add(target.id)
       }
+      if (removed.size > revision) revision = removed.size
       return [...removed]
     },
     finish(cancelled = false) {
@@ -219,7 +221,7 @@ function createAreaEraserSession(objects, radius) {
   const pieces = new Map() // 원래 획 id → 남은 조각들 [{ points(요소 좌표), page(페이지 좌표) }]
   const previewFragments = new WeakMap()
   const built = new Map() // 원래 획 id → 만들어 둔 조각 획들 (바뀐 획만 다시 만든다)
-  let finished = false, cached = null
+  let finished = false, cached = null, revision = 0
   const piecesOf = (target) => {
     if (!pieces.has(target.id)) {
       const { object, project } = target
@@ -244,6 +246,7 @@ function createAreaEraserSession(objects, radius) {
     return pieces.get(target.id)
   }
   return {
+    get revision() { return revision },
     move(from, to = from) {
       if (finished || ![from.x, from.y, to.x, to.y, radius].every(Number.isFinite) || radius < 0) return [...pieces.keys()]
       const sweep = { left: Math.min(from.x, to.x) - radius, right: Math.max(from.x, to.x) + radius, top: Math.min(from.y, to.y) - radius, bottom: Math.max(from.y, to.y) + radius }
@@ -291,7 +294,7 @@ function createAreaEraserSession(objects, radius) {
           })
           return runs
         })
-        if (changed) { pieces.set(target.id, next); built.delete(target.id); cached = null }
+        if (changed) { pieces.set(target.id, next); built.delete(target.id); cached = null; revision++ }
         else if (!before) pieces.delete(target.id)
       }
       return [...pieces.keys()]

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { buttonEffects } from '../shared/soundEffects/buttonEffect';
 import {
   ActivityIndicator,
   Keyboard,
@@ -624,7 +625,8 @@ export default function SharingHub({
     normalizeSharingNickname(nickname) !== mine?.nickname ||
     draftPhoto !== (mine?.photoUri || null);
   const submitParticipation = (acknowledge = blockedAcknowledged) => {
-    if (!nicknameReady) return;
+    if (!nicknameReady || busy || running.current) return;
+    if (!editingProfile) buttonEffects.confirm('invite-accept');
     run(() => editingProfile
       ? runtime.updateProfile(diary.id, { nickname, photoUri: draftPhoto })
       : runtime.accept(invite.inviteId, nickname, { photoUri: draftPhoto, ...(acknowledge === true ? { acknowledgeBlockedMembers: true } : {}) }),
@@ -799,6 +801,8 @@ export default function SharingHub({
                           return current;
                         }, result => { setDiary(result); setToast('초대 링크를 복사했어요.'); });
                         const sendEmail = () => {
+                          if (busy || running.current || isFull || !emailReady) return;
+                          buttonEffects.confirm('invite-send');
                           dismissInput();
                           run(() => runtime.sendEmailInvite(diary.id, inviteEmail), result => {
                             setDiary(result);

@@ -1,0 +1,96 @@
+{
+  "method": "Append digital silence to 1.1s; original PCM prefix byte-identical; no onset delay or gain change",
+  "sourceProvenance": "../provenance.json",
+  "license": "CC0-1.0",
+  "reference": "https://github.com/expo/expo/issues/42814",
+  "sounds": [
+    {
+      "file": "sticker-place.wav",
+      "inputFile": "../sticker-place.wav",
+      "inputSha256": "7286a9feab8ad1419164e7668b62d2e34a49caebfd9f413209dcfd5ae17b0dd3",
+      "outputSha256": "f9f15e1414316adb0d107bcabfda429891ab177c318093140d2ab88a822b15d7",
+      "audibleDurationSeconds": 0.26,
+      "containerDurationSeconds": 1.1
+    },
+    {
+      "file": "photo-place.wav",
+      "inputFile": "../photo-place.wav",
+      "inputSha256": "817de230300312d148cddf0b2c24aaf0c308771796bde753b1a7ce826614bfa3",
+      "outputSha256": "00ca395a1c7089027761004d39ad564d68de16d3675936518afb82b8f3daa90e",
+      "audibleDurationSeconds": 0.31,
+      "containerDurationSeconds": 1.1
+    },
+    {
+      "file": "tape-place.wav",
+      "inputFile": "../tape-place.wav",
+      "inputSha256": "243cc0a71b31e94614a309dae10c345fec2f21f72ea0538f73cf63a03cc175a6",
+      "outputSha256": "5938cdb7df4732a86069fe12a049bc99cedde2782a641cd0745a116275cb57c2",
+      "audibleDurationSeconds": 0.37,
+      "containerDurationSeconds": 1.1
+    },
+    {
+      "file": "paper-place.wav",
+      "inputFile": "../paper-place.wav",
+      "inputSha256": "e2fa7709b617c977d745a85003c7a3930c35d7341eaf5779a5c2d44f238f5fb9",
+      "outputSha256": "67db79cb702bb1bb608e2fa294f2b21c1c8e463547881435468bc04bdecd544e",
+      "audibleDurationSeconds": 0.15700680272108844,
+      "containerDurationSeconds": 1.1
+    },
+    {
+      "file": "button-click.wav",
+      "inputFile": "../button-click.wav",
+      "inputSha256": "6b670b4acb193017ddbf66753c7dc6903b068aaf6fb788e079acf4e90f134960",
+      "outputSha256": "d55214144865f43fed74cb106737e7ac839af24d020da562704018be2eee2bdb",
+      "audibleDurationSeconds": 0.12299319727891156,
+      "containerDurationSeconds": 1.1
+    },
+    {
+      "file": "intro-writing.wav",
+      "inputFile": "../intro-writing.wav",
+      "inputSha256": "72f08f00d2163bd917bdd721caf0fd731f395cdef87bb601910f6af8941d0829",
+      "outputSha256": "267a445bd4b3c06ed34fca7dbdd5adfe7fdb86016b3dddc37629f979b7d189bb",
+      "audibleDurationSeconds": 0.24,
+      "containerDurationSeconds": 1.1
+    },
+    {
+      "file": "intro-pop.wav",
+      "inputFile": "../intro-pop.wav",
+      "inputSha256": "d91cc906cabacc806628731ca43c10b9230dea335aaf016e6311ab019273110d",
+      "outputSha256": "e462648c83a483ddc45500b89d37255d6822899ccf13e0c8167d98e2c255f302",
+      "audibleDurationSeconds": 0.35299319727891154,
+      "containerDurationSeconds": 1.1
+    },
+    {
+      "file": "page-turn.wav",
+      "inputFile": "../page-turn.wav",
+      "inputSha256": "5a2c1f2463acab28440fce9d22ccc457e1e4a1a13d7859c09e64fd853d26c6c1",
+      "outputSha256": "70ab32c2cda19bb392cded4734b3ef074c83234531fe3da0ada6c060687162e2",
+      "audibleDurationSeconds": 0.36,
+      "containerDurationSeconds": 1.1
+    },
+    {
+      "file": "page-add.wav",
+      "inputFile": "../page-add.wav",
+      "inputSha256": "34d0503b8e18ba86a96f86a4abba07e7242c8931926a9b49c2042383fe46b36b",
+      "outputSha256": "7940eab5759f5803fed69caf891af31ee5f8cd39f9b7b971a42f1ce4496d2b79",
+      "audibleDurationSeconds": 0.36,
+      "containerDurationSeconds": 1.1
+    },
+    {
+      "file": "save-complete.wav",
+      "inputFile": "../save-complete.wav",
+      "inputSha256": "6cb61d6a88a7e0a52b8795326152aba7ad3feb6ee0ba90ae9dc79053afa98cf9",
+      "outputSha256": "ee3c7dbd45dd445f1565037d73528a3962d04802565c309812033a8126032c32",
+      "audibleDurationSeconds": 0.4180045351473923,
+      "containerDurationSeconds": 1.1
+    },
+    {
+      "file": "diary-open.wav",
+      "inputFile": "../diary-open.wav",
+      "inputSha256": "58439ace50d0b37e7f8514003d5aaa51f071c2340e5e76f1f237e3bfa8414d53",
+      "outputSha256": "6fac9adb2875ce04313bf66730d8d4cfe6ca7cb4ab9b03d5bd1e45473a146ef5",
+      "audibleDurationSeconds": 0.58,
+      "containerDurationSeconds": 1.1
+    }
+  ]
+}

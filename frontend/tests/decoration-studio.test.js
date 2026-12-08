@@ -16,7 +16,7 @@ const stickerAction = (ui, text) => {
   return nodes(ui.render()).find(n => n.type === '../components/DiaryActionBubble').props.actions.find(action => action.text === text)
 }
 function fixture({ supported = false, failFonts = false, family = null, failRemove = false, libraryReady = true, entries = [], cutout = true, platform = 'web', pickerCalls = [], pickedImage = null, discarded = [], tapeSync = { error: null, pending: false, retry() {} }, paletteSync = { error: null, pending: false, retry() {} } } = {}) {
-  const states = [], refs = [], deps = [], cleanups = [], saves = [], removals = []
+  const states = [], refs = [], deps = [], cleanups = [], saves = [], removals = [], sounds = []
   let si, ri, ei, studio = null, fontLoads = 0, backHandler = null
   const opened = [], draftRemovals = []
   const workflow = { subscribe(){}, getSnapshot: () => ({ loaded: true, entries }), removeDraft: async id => { draftRemovals.push(id) } }
@@ -36,6 +36,7 @@ function fixture({ supported = false, failFonts = false, family = null, failRemo
     removeCover: async id => { removals.push(['cover', id]); return !failRemove }, removePaper: async id => { removals.push(['paper', id]); return !failRemove },
   }
   const load = id => {
+    if (id.endsWith('/soundEffects/useEditorSounds')) return { useInteractionSounds: () => name => sounds.push(name) }
     if (id === 'react') return react
     if (id.endsWith('/aiDisclosure')) return { AI_FONT_LABEL: 'AI 생성 글꼴', isAiHandwritingFont: () => false }
     if (id.endsWith('/featureFlags')) return { CUTOUT_ENTRANCE: cutout }
@@ -72,7 +73,7 @@ function fixture({ supported = false, failFonts = false, family = null, failRemo
   const render = () => { si=ri=ei=0; return mod.exports.default({compact:false,registerBackHandler:handler=>{backHandler=handler;return()=>{backHandler=null}}}) }
   // 종류 전환: 위쪽 분절 메뉴(StudioTabs)를 눌러 한 종류를 연다
   const tab = id => { nodes(render()).find(n => n.type === '../components/StudioTabs').props.onChange(id) }
-  return {render, tab, back:()=>backHandler?.(), custom, saves, removals, opened, draftRemovals, closeFont(){studio=null}, get studio(){return studio}, get fontLoads(){return fontLoads}, unmount(){cleanups.forEach(fn=>fn?.())}}
+  return {render, tab, back:()=>backHandler?.(), custom, saves, removals, sounds, opened, draftRemovals, closeFont(){studio=null}, get studio(){return studio}, get fontLoads(){return fontLoads}, unmount(){cleanups.forEach(fn=>fn?.())}}
 }
 test('iOS 공방의 사진·PDF 선택은 메뉴가 닫힌 뒤 한 번만 연다', async () => {
   const previous = globalThis.requestAnimationFrame
@@ -339,4 +340,27 @@ test('팔레트 계정 동기화 실패는 도구 탭에 같은 알림 · 다시
   fine.render(); await tick(); fine.tab('presets')
   assert.equal(find(fine.render(), '팔레트 계정 동기화 재시도').props.error, null)
   fine.unmount()
+})
+
+test('공방 분리 저장은 저장 Promise가 성공한 뒤에만 완료음을 재생한다', async () => {
+  const ui = fixture({ supported: true }); ui.render(); await tick(); ui.tab('stickers')
+  stickerAction(ui, '스티커 시트 분리').onPress()
+  const modal = nodes(ui.render()).find(n => n.type?.includes?.('StickerSplitModal'))
+  let complete
+  ui.custom.saveGenerated = () => new Promise(resolve => { complete = resolve })
+  const pending = modal.props.onSave(null, '테스트', [{ src: 'x' }])
+  assert.deepEqual(ui.sounds, [])
+  complete('folder'); await pending
+  assert.deepEqual(ui.sounds, ['save-complete'])
+  ui.unmount()
+})
+test('공방 저장 실패에는 완료음이 없고 취소로 닫아도 울리지 않는다', async () => {
+  const ui = fixture({ supported: true }); ui.render(); await tick(); ui.tab('stickers')
+  stickerAction(ui, '스티커 시트 분리').onPress()
+  const modal = nodes(ui.render()).find(n => n.type?.includes?.('StickerSplitModal'))
+  ui.custom.saveGenerated = async () => { throw Error('disk full') }
+  await assert.rejects(modal.props.onSave(null, '테스트', []), /disk full/)
+  modal.props.onClose()
+  assert.deepEqual(ui.sounds, [])
+  ui.unmount()
 })

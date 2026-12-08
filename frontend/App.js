@@ -1,4 +1,5 @@
 import { openCopyIfSafe } from './src/notifications/editorInvitationGuard';
+import { useButtonSoundHost } from './src/shared/soundEffects/useEditorSounds';
 import { describeSharingInvitations } from './src/notifications/describeSharingInvitations';
 import MemberTrashNotice from './src/diary/components/MemberTrashNotice';
 import MemberLibraryNotice from './src/diary/components/MemberLibraryNotice';
@@ -115,6 +116,7 @@ SplashScreen.preventAutoHideAsync().catch(() => {});
 const hideSplash = () => { SplashScreen.hideAsync().catch(() => {}); };
 
 export default function App() {
+  useButtonSoundHost();
   // 앱 UI 글꼴(Pretendard)을 처음 그리기 전에 불러온다. 못 불러오면(fontError) 기본 글꼴로 그대로 연다
   const [fontsLoaded, fontError] = useFonts(PRETENDARD_FILES);
   const [previewSession, updatePreviewSession] = useState(null);

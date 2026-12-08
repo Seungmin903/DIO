@@ -1,0 +1,23 @@
+{
+  "title": "Paintbrush Hairbrush - Soft brush",
+  "sourcePage": "https://freesound.org/people/Vrymaa/sounds/753283/",
+  "author": "Vrymaa",
+  "license": "CC0-1.0",
+  "sourceSha256": "9fd44f65cb8fcfa9fcba45b18f6188f18be17d7be3224a97adf3a58bc89c0510",
+  "selectionSeconds": [
+    9.35,
+    10.55
+  ],
+  "method": "Rubber Band pitch-preserving time stretch of one original stroke; no repeated clips; 80ms envelope leveling; 100ms start/end fades",
+  "appConnected": false,
+  "files": [
+    {
+      "file": "soft-brush-single-stroke-soft-end.wav",
+      "durationSeconds": 3.74,
+      "sha256": "b4e7a41a0c7d7c6d98901dc047c9764d73d85dfbeb614c348628a48ca53992e3"
+    }
+  ],
+  "inputFile": "soft-brush-single-stroke-stretched-4s.wav",
+  "inputSha256": "012a7351cfc2a7c888671ac6c81f3d029596c4e512a01852def2538df0515c37",
+  "edit": "Keep 0-3.74s, apply 120ms cosine-squared fade; remove original end burst"
+}

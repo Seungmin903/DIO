@@ -1,3 +1,6 @@
+import { createPageAdditionEffect, deferOpeningEffect } from '../../shared/soundEffects/pageEffectLifecycle.js'
+import { decorPlacementEffect } from '../../shared/soundEffects/effectPolicy.js'
+import { useEditorSounds } from '../../shared/soundEffects/useEditorSounds'
 import { usePhotoPanel, discardUnusedPhotoImports, addPhotoAndRecordRecent } from '../hooks/usePhotoPanel'
 import { notify } from '../../shared/dialogs'
 import { DIARY_PAGE_LIMIT, DIARY_PAGE_LIMIT_MESSAGE } from '../../shared/freeTierLimits'
@@ -140,6 +143,20 @@ export default function EditorScreen({ registerInvitationLeaveGuard, sharingMemb
   const { state, dispatch, saveStatus, loaded, setInputActive } = useEditor(diary)
   // 내용을 불러온 뒤 상단바 · 패널 폭이 한 번 더 바뀐다. 측정이 잠잠해지면 페이지를 처음 그린다(그 뒤로는 그대로 둔다)
   const [pageReady, setPageReady] = useState(false)
+  const soundDiaryKey = `${diary?.source ?? 'local'}:${diary?.id}`
+  const playEffect = useEditorSounds(soundDiaryKey)
+  const soundDiary = useRef(soundDiaryKey)
+  soundDiary.current = soundDiaryKey
+  const [pageAdditionEffect] = useState(createPageAdditionEffect)
+  const canSoundOpen = loaded && pageReady && saveStatus !== 'load-error'
+  useEffect(() => {
+    if (!canSoundOpen) return undefined
+    return deferOpeningEffect(playEffect)
+  }, [canSoundOpen, soundDiaryKey, playEffect])
+  useEffect(() => { pageAdditionEffect.cancel(); return () => pageAdditionEffect.cancel() }, [soundDiaryKey, pageAdditionEffect])
+  useEffect(() => {
+    if (pageAdditionEffect.update(state.doc.pages, saveStatus)) void playEffect('page-add')
+  }, [state.doc.pages, saveStatus, pageAdditionEffect, playEffect])
   const page = getCurrentPage(state)
   // 앨범을 고르는 동안 동기화로 바뀐 내용을 덮지 않게, await 뒤에는 이 최신 페이지를 읽는다
   const pageNow = useRef(page)
@@ -423,12 +440,12 @@ export default function EditorScreen({ registerInvitationLeaveGuard, sharingMemb
       textEditing,
     })
     if (turn === 'previous') {
-      dispatch({ type: 'selectPage', id: previousPage.id })
+      dispatch({ type: 'selectPage', id: previousPage.id }); playEffect('page-turn')
       setView({ scale: 1, x: null, y: null })
       return
     }
     if (turn === 'next') {
-      dispatch({ type: 'selectPage', id: nextPage.id })
+      dispatch({ type: 'selectPage', id: nextPage.id }); playEffect('page-turn')
       setView({ scale: 1, x: null, y: null })
       return
     }
@@ -483,7 +500,8 @@ export default function EditorScreen({ registerInvitationLeaveGuard, sharingMemb
       startExport({ kind, snapshot: { ...createExportSnapshot(state.doc.pages[index], { scale: kind === 'gif' ? 1.5 : 2 }), fileName } })
     } catch (error) { setExportOpen(false); showToast(error.message) }
   }
-  const finishExport = ({ message, error }) => {
+  const finishExport = ({ message, error, saved }) => {
+    if (!error && saved) playEffect('save-complete')
     setExportJob(null)
     showToast(error ?? message)
   }
@@ -514,7 +532,7 @@ export default function EditorScreen({ registerInvitationLeaveGuard, sharingMemb
     flip.setValue(0)
     setTurn({ page: target, from, dir, lift })
   }
-  const finishTurn = (target) => { dispatch({ type: 'selectPage', id: target.id }); fitToScreen(); setTurn(null) }
+  const finishTurn = (target) => { playEffect('page-turn'); dispatch({ type: 'selectPage', id: target.id }); fitToScreen(); setTurn(null) }
   const selectReadingPage = (index) => {
     if (!loaded || dragTurn.current) return
     const running = turnRef.current
@@ -594,6 +612,8 @@ export default function EditorScreen({ registerInvitationLeaveGuard, sharingMemb
   const addDecor = (item) => {
     const object = createObjectFromDecor(item, randomCenter())
     dispatch({ type: 'addObjects', objects: [object] })
+    const effect = decorPlacementEffect(item)
+    if (effect) playEffect(effect)
     closeAfterInsert()
     // 위젯은 붙이자마자 옵션을 열어 기준 날짜부터 정하게 한다
     if (object.widget) setMoreOpen(true)
@@ -629,8 +649,14 @@ export default function EditorScreen({ registerInvitationLeaveGuard, sharingMemb
     if(state.pagesLoading){showToast(PAGES_LOADING_MESSAGE);return}
     if (state.doc.pages.length >= DIARY_PAGE_LIMIT) { showToast(DIARY_PAGE_LIMIT_MESSAGE); return }
     try{
-      if(textSync.enabled)await textSync.copyPage(id)
-      else dispatch({type:'duplicatePage',id})
+      if (!state.doc.pages.some(item => item.id === id)) return
+      if(textSync.enabled) {
+        const result = await textSync.copyPage(id)
+        if (result?.id && soundDiary.current === soundDiaryKey) void playEffect('page-add')
+      } else {
+        pageAdditionEffect.begin(state.doc.pages)
+        dispatch({type:'duplicatePage',id})
+      }
       showToast('페이지를 복제했어요.')
     }catch(error){showToast(error.message||'페이지 복제 결과를 확인하지 못했어요. 목록을 확인해 주세요.')}
   }
@@ -674,6 +700,7 @@ export default function EditorScreen({ registerInvitationLeaveGuard, sharingMemb
       const selected = availablePhotoAlbumSlot(pageNow.current, index)
       if (selected < 0) { discardUnused([image]); showToast('사진 칸이 모두 차서 추가하지 못했어요. 빈 칸을 만든 뒤 사진을 다시 선택해 주세요.'); return }
       addPhotoAndRecordRecent(image, () => dispatch({ type: 'addObjects', objects: [{ ...fitted, ...cropped, ...photoAlbumSlots(targetAsset)[selected], albumSlot: selected }] }), diary?.source !== 'member-api' ? markRecentPhotos : null)
+      playEffect('photo-place')
       image = null
       if (selected !== index) showToast('같은 칸에 다른 사진이 먼저 저장되어 빈 칸에 넣었어요.')
     } catch (error) {
@@ -702,6 +729,7 @@ export default function EditorScreen({ registerInvitationLeaveGuard, sharingMemb
       }
       const result = { ...fitted, ...crop, x: box.x, y: box.y, w: box.width, h: box.height, tastingPhoto: true }
       addPhotoAndRecordRecent(image, () => dispatch({ type: 'addObjects', objects: [result] }), diary?.source !== 'member-api' ? markRecentPhotos : null)
+      playEffect('photo-place')
       image = null
     } catch (error) {
       if (image) discardUnused([image])
@@ -733,6 +761,7 @@ export default function EditorScreen({ registerInvitationLeaveGuard, sharingMemb
       if (!recent) discardUnused(images, used)
       if (!objects.length) return
       dispatch({ type: 'addObjects', objects })
+      playEffect('photo-place')
       // 회원 다이어리는 서버의 '최근 추가한 사진'을 쓴다
       if (diary?.source !== 'member-api') markRecentPhotos(used)
       closeAfterInsert()
@@ -1346,7 +1375,7 @@ export default function EditorScreen({ registerInvitationLeaveGuard, sharingMemb
           pages={state.doc.pages}
           currentId={page.id}
           initialFilter={overviewFilter}
-          onSelect={(id) => { if (cropId) finishCrop(false); dispatch({ type: 'selectPage', id }) }}
+          onSelect={(id) => { if (cropId) finishCrop(false); dispatch({ type: 'selectPage', id }); if (id !== page.id) playEffect('page-turn') }}
           onToggleIndex={readOnly ? null : (id) => dispatch({ type: 'togglePageIndex', id })}
           onReset={readOnly || textSync.enabled ? null : resetDiary}
           onDelete={readOnly ? null : removePages}
@@ -1357,18 +1386,31 @@ export default function EditorScreen({ registerInvitationLeaveGuard, sharingMemb
         myPapers={myLibrary.papers}
         onSelectMine={async (item, chosen) => {
           try{
+            if (!chosen?.length) return
             if (state.doc.pages.length + chosen.length > DIARY_PAGE_LIMIT) throw Error(DIARY_PAGE_LIMIT_MESSAGE)
             const pages=chosen.map(paper=>pdfDocPage(paper,state.doc.orientation??templateOrientation,state.doc.paperAppearance))
-            if(textSync.enabled)await textSync.addPdfPages(pages)
-            else dispatch({type:'addPage',pages})
+            if(textSync.enabled) {
+              const added = await textSync.addPdfPages(pages)
+              if (added?.length === pages.length && soundDiary.current === soundDiaryKey) void playEffect('page-add')
+            } else {
+              pageAdditionEffect.begin(state.doc.pages, pages.length)
+              dispatch({type:'addPage',pages})
+            }
             setTemplatePickerOpen(false);fitToScreen()
           }catch(error){showToast(error.message||'페이지를 생성하지 못했어요. 다시 확인해 주세요.')}
         }}
         onClose={() => setTemplatePickerOpen(false)} onSelect={async backgroundAssetId => {
           try{
             if (state.doc.pages.length >= DIARY_PAGE_LIMIT) throw Error(DIARY_PAGE_LIMIT_MESSAGE)
-            if(textSync.enabled)await textSync.addPage(backgroundAssetId)
-            else dispatch({type:'addPage',backgroundAssetId,paperAppearance:newPageAppearance(state.doc.paperAppearance,await loadDefaultPaperStyle())})
+            if(textSync.enabled) {
+              const added = await textSync.addPage(backgroundAssetId)
+              if (added?.id && soundDiary.current === soundDiaryKey) void playEffect('page-add')
+            } else {
+              const paperAppearance = newPageAppearance(state.doc.paperAppearance, await loadDefaultPaperStyle())
+              if (soundDiary.current !== soundDiaryKey) return
+              pageAdditionEffect.begin(state.doc.pages)
+              dispatch({type:'addPage',backgroundAssetId,paperAppearance})
+            }
             setTemplatePickerOpen(false);fitToScreen()
           }catch(error){showToast(error.message||'페이지를 생성하지 못했어요. 다시 확인해 주세요.')}
         }} />}
@@ -1404,7 +1446,7 @@ export default function EditorScreen({ registerInvitationLeaveGuard, sharingMemb
                 const target = state.doc.pages.find(item => item.id === id)
                 pageSelectMeasurement.current = startPagePanelMeasurement({ kind: 'page-select', objects: target?.objects.length ?? 0, pages: state.doc.pages.length })
               }
-              dispatch({ type: 'selectPage', id })
+              dispatch({ type: 'selectPage', id }); if (id !== page.id) playEffect('page-turn')
             }}
             onAdd={() => {
               if (state.pagesLoading) { showToast(PAGES_LOADING_MESSAGE); return }

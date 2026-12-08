@@ -54,3 +54,6 @@ expo-env.d.ts
 /modules/dio-gallery/android/build/
 /modules/dio-gallery/android/.gradle/
 /remote-assets-dist/
+
+# Local editor sound bundle checks
+/.sound-effects-export/

@@ -1,0 +1,49 @@
+{
+  "title": "Pencil stroke slow soft",
+  "author": "Trtle.T",
+  "sourcePage": "https://freesound.org/people/Trtle.T/sounds/809937/",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "originalFilename": "809937__trtlet__pencil-stroke-slow-soft.wav",
+  "sourceSha256": "8ab6743df027bbd302655109465f51681c0e2869b40345342350f1687e046c95",
+  "clipsSeconds": [
+    [
+      7.28,
+      8.7
+    ],
+    [
+      9.06,
+      9.62
+    ],
+    [
+      10.66,
+      11.16
+    ]
+  ],
+  "crossfadeMs": 80,
+  "crossfade": "equal-power, including circular join",
+  "bandpassHz": [
+    180,
+    6500
+  ],
+  "envelopeWindowMs": 40,
+  "envelopeGainRange": [
+    0.4,
+    3
+  ],
+  "targetRmsDbfs": -36,
+  "peakCeiling": 0.1,
+  "sampleRate": 44100,
+  "channels": 1,
+  "bitDepth": 16,
+  "loopDurationSeconds": 2.24,
+  "previewDurationSeconds": 8,
+  "minimum20msRmsDbfs": -38.48,
+  "maximum20msRmsDbfs": -34.19,
+  "seamDeltaPcm": 3,
+  "appConnected": false,
+  "files": {
+    "pencil-sustain-loop.wav": "6d3dc2050ea05777fe882b6ee810fce65ed6165b9b5f2aecd01fd1798bd25c7b",
+    "pencil-sustain-preview-8s.wav": "c40eabf4bda176e4bc8d430264dac0e041ce4f1658c5e03c6b74d4970c4f45b4"
+  }
+}
