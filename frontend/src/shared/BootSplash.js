@@ -4,6 +4,8 @@ import Svg, { ClipPath, Defs, Path } from 'react-native-svg';
 import appConfig from '../../app.json';
 import { BOOT_INTRO_TOTAL, LETTER_SLOTS, POP_LINES, letterAt, moaAt, popLineAt, sample, strokeAt, strokeSpans } from './bootIntro';
 import { BOOT_LOGO_ADVANCE, BOOT_LOGO_LETTERS, BOOT_LOGO_PEN_WIDTH } from './bootLogoPaths';
+import { useIntroSounds } from './soundEffects/useEditorSounds';
+import { createIntroEffects } from './soundEffects/introEffectLifecycle';
 
 const splashPlugin = appConfig.expo?.plugins?.find(plugin => Array.isArray(plugin) && plugin[0] === 'expo-splash-screen');
 export const SPLASH = { backgroundColor: '#F0ECFD', ...splashPlugin?.[1] };
@@ -41,6 +43,7 @@ function DioHandwriting({ pen, glyphSize, shown }) {
 }
 
 export default function BootSplash({ onReady, onWritten, onComplete }) {
+  const { play, stop } = useIntroSounds();
   const { width, height } = useWindowDimensions();
   const landscape = width > height;
   const shortSide = Math.min(width, height);
@@ -67,6 +70,7 @@ export default function BootSplash({ onReady, onWritten, onComplete }) {
   useEffect(() => { writtenCallback.current = onWritten; }, [onWritten]);
   const complete = () => {
     if (completed.current) return;
+    running.current?.stopSounds?.();
     completed.current = true;
     completeCallback.current?.();
   };
@@ -81,7 +85,7 @@ export default function BootSplash({ onReady, onWritten, onComplete }) {
   useEffect(() => {
     if (!loaded || completed.current) return;
     let cancelled = false;
-    let intro, writing;
+    let intro, writing, soundListener, effects;
     AccessibilityInfo.isReduceMotionEnabled().then(reduced => {
       if (cancelled) return;
       if (reduced) {
@@ -94,12 +98,14 @@ export default function BootSplash({ onReady, onWritten, onComplete }) {
       const writeEnd = LETTER_SLOTS[LETTER_SLOTS.length - 1][1];
       intro = Animated.timing(clock, { toValue: BOOT_INTRO_TOTAL, duration: BOOT_INTRO_TOTAL, easing: Easing.linear, useNativeDriver: true });
       writing = Animated.timing(pen, { toValue: writeEnd, duration: writeEnd, easing: Easing.linear, useNativeDriver: false });
-      running.current = { intro, writing };
-      writing.start(({ finished }) => { if (finished && !cancelled) writtenCallback.current?.(); });
+      effects = createIntroEffects({ play, stop, popAt: POP_LINES.start, letterSlots: LETTER_SLOTS });
+      soundListener = pen.addListener(({ value }) => effects.update(value));
+      running.current = { intro, writing, stopSounds: () => effects.cancel() };
+      writing.start(({ finished }) => { effects.cancel(); if (finished && !cancelled) writtenCallback.current?.(); });
       intro.start(({ finished }) => { if (finished && !cancelled) complete(); });
     }).catch(() => { if (!cancelled) complete(); });
-    return () => { cancelled = true; intro?.stop(); writing?.stop(); };
-  }, [loaded, clock, pen, opacity]);
+    return () => { cancelled = true; effects?.cancel(); if (soundListener != null) pen.removeListener(soundListener); intro?.stop(); writing?.stop(); };
+  }, [loaded, clock, pen, opacity, play, stop]);
 
   const moa = useMemo(() => [
     { translateX: clock.interpolate(sample(t => moaAt(t).x * size)) },

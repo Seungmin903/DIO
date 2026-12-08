@@ -1,0 +1,24 @@
+{
+  "title": "erasing with eraser on paper.wav",
+  "author": "123jorre456",
+  "sourcePage": "https://freesound.org/people/123jorre456/sounds/46627/",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "inputFile": "../../eraser/sources/46627__123jorre456__erasing-with-eraser-on-paper.wav",
+  "inputSha256": "54b33389426118f0227deb9bb376785afc52b88f0c359de12731501056262794",
+  "selectionSeconds": [
+    0.5,
+    2.0
+  ],
+  "gain": 1.1,
+  "crossfadeMs": 50,
+  "method": "Longer original recording, stereo resampling, same 1.1 gain as current app; circular linear crossfade only for loop; no appended silence or synthesis",
+  "appConnected": false,
+  "minimum50msRmsDbfs": -70.33,
+  "maximum50msRmsDbfs": -59.56,
+  "files": {
+    "eraser-long-stroke-1.5s.wav": "441d4f26b20fefda293baf42cdf44a5ca0cf49cc0942a447c39703d63474df8c",
+    "eraser-long-loop-1.45s.wav": "d2ac3a13eb3a2196c597ee41e3c4562f976b309254e852b018534d6bce258c31",
+    "eraser-long-preview-6s.wav": "9fdcec16fa66c4a993782c52ff7aae89ee67866f4e3190621e77bcc060597ad1"
+  }
+}

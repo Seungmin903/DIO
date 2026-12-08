@@ -1,0 +1,39 @@
+{
+  "title": "pen stroke.mp3",
+  "author": "sirrealist2",
+  "sourcePage": "https://freesound.org/people/sirrealist2/sounds/278193/",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "originalFilename": "278193__sirrealist2__pen-stroke.mp3",
+  "sourceSha256": "d30c3368614975c1e744a3217898662c28f6b3f4044419eeaf9cfa848e49026f",
+  "selectionSeconds": [
+    4.6,
+    5.0
+  ],
+  "crossfadeMs": 180,
+  "crossfade": "circular equal-power",
+  "envelopeWindowMs": 20,
+  "envelopeGainRange": [
+    0.5,
+    3
+  ],
+  "softPeakControl": "0.06 * tanh(sample / 0.06)",
+  "targetRmsDbfs": -35,
+  "peakCeiling": 0.1,
+  "filtersApplied": false,
+  "speedChanged": false,
+  "additionalSources": false,
+  "sampleRate": 44100,
+  "channels": 1,
+  "bitDepth": 16,
+  "loopDurationSeconds": 0.22,
+  "previewDurationSeconds": 8,
+  "minimum20msRmsDbfs": -36.05,
+  "maximum20msRmsDbfs": -34.08,
+  "seamDeltaPcm": 40,
+  "appConnected": false,
+  "files": {
+    "pen-stroke-sustain-loop.wav": "d1fc079dc697a621c827f966fb3e6a45abc28850f2bc77b38ddf339d1e60dad7",
+    "pen-stroke-sustain-preview-8s.wav": "c22c055b9518eb7c1915f2f317f7290f8a29f3b44daf2d493bd9be54d946293c"
+  }
+}

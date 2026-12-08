@@ -20,7 +20,7 @@ test('603: 내 표지 편집은 꾸밈까지 저장하고 이름 · 방향 · �
 test('603: 공방 표지 견본을 누르면 표지 편집을 열고, 저장은 updateCover 로 한다', () => {
   const studio = read('../src/diary/screens/DecorationStudioScreen.js')
   assert.match(studio, /<StudioShelf kind="cover" items=\{library\.covers\} onOpen=\{setCoverEdit\}/)
-  assert.match(studio, /onSave=\{cover => library\.updateCover\(coverEdit\.id, cover\)\}/)
+  assert.match(studio, /const saved = await library\.updateCover\(coverEdit\.id, cover\); if \(saved\) playEffect\('save-complete'\); return saved;/)
   assert.match(read('../src/diary/components/StudioShelf.js'), /`\$\{label\} 표지 편집`/)
   const modal = read('../src/diary/components/CoverEditModal.js')
   assert.match(modal, /<CoverOptions cover=\{cover\}/)

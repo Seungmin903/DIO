@@ -1,0 +1,300 @@
+{
+  "schema": 1,
+  "processing": {
+    "sampleRate": 44100,
+    "channels": 1,
+    "bitDepth": 16,
+    "highpassHz": 65,
+    "lowpassHz": 11000,
+    "peakCeiling": 0.38,
+    "maxGain": 4,
+    "fadeInMs": 5,
+    "fadeOutMs": 18,
+    "decodeFormat": "float32le"
+  },
+  "sounds": [
+    {
+      "file": "diary-open.wav",
+      "title": "Opening a book",
+      "author": "mateusboga",
+      "sourcePage": "https://freesound.org/people/mateusboga/sounds/614081/",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "retrievedOn": "2026-12-08",
+      "inputFile": "sources/614081__mateusboga__opening-a-book.wav",
+      "sourceKind": "Freesound original download supplied by user",
+      "inputSha256": "6ca0b333fd2e17325c2bf83bf4b1aa7f6b6e71c8ea9ed43e49b1c53da1819d59",
+      "clipsSeconds": [
+        [
+          0.07,
+          0.65
+        ]
+      ],
+      "editNote": "표지 열기 본체와 짧은 잔향 유지",
+      "gain": 1.388,
+      "outputDurationSeconds": 0.58,
+      "outputSha256": "58439ace50d0b37e7f8514003d5aaa51f071c2340e5e76f1f237e3bfa8414d53",
+      "originalFilename": "614081__mateusboga__opening-a-book.wav",
+      "importedOn": "2026-12-08",
+      "downloadMethod": "User downloaded the original file from the source page; imported without modifying the supplied file"
+    },
+    {
+      "file": "page-turn.wav",
+      "title": "Page Turn Free",
+      "author": "AardsReal",
+      "sourcePage": "https://freesound.org/people/AardsReal/sounds/842183/",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "retrievedOn": "2026-12-08",
+      "inputFile": "sources/842183__aardsreal__page-turn-free.wav",
+      "sourceKind": "Freesound original download supplied by user",
+      "inputSha256": "d01265f5b247d7aeb76c02ff8084892d32f8bdf031d6d9108c90c0bfef1c0d20",
+      "clipsSeconds": [
+        [
+          0.16,
+          0.52
+        ]
+      ],
+      "editNote": "앞 무음 단축, 한 번의 넘김 유지",
+      "gain": 3.751684,
+      "outputDurationSeconds": 0.36,
+      "outputSha256": "5a2c1f2463acab28440fce9d22ccc457e1e4a1a13d7859c09e64fd853d26c6c1",
+      "originalFilename": "842183__aardsreal__page-turn-free.wav",
+      "importedOn": "2026-12-08",
+      "downloadMethod": "User downloaded the original file from the source page; imported without modifying the supplied file"
+    },
+    {
+      "file": "page-add.wav",
+      "title": "paper flip 3.wav",
+      "author": "gynation",
+      "sourcePage": "https://freesound.org/people/gynation/sounds/82379/",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "retrievedOn": "2026-12-08",
+      "inputFile": "sources/82379__gynation__paper-flip-3.wav",
+      "sourceKind": "Freesound original download supplied by user",
+      "inputSha256": "6f38a61ad943901c4c99f41da386e289bb886eee7bfbc36abb52b24a777d838f",
+      "clipsSeconds": [
+        [
+          0,
+          0.36
+        ]
+      ],
+      "editNote": "종이 이동과 짧은 꼬리 유지",
+      "gain": 0.661892,
+      "outputDurationSeconds": 0.36,
+      "outputSha256": "34d0503b8e18ba86a96f86a4abba07e7242c8931926a9b49c2042383fe46b36b",
+      "originalFilename": "82379__gynation__paper-flip-3.wav",
+      "importedOn": "2026-12-08",
+      "downloadMethod": "User downloaded the original file from the source page; imported without modifying the supplied file"
+    },
+    {
+      "file": "sticker-place.wav",
+      "title": "Sticky Note.mp3",
+      "author": "Keegan_Miner",
+      "sourcePage": "https://freesound.org/people/Keegan_Miner/sounds/474580/",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "retrievedOn": "2026-12-08",
+      "inputFile": "sources/474580__keegan_miner__sticky-note.mp3",
+      "sourceKind": "Freesound original download supplied by user",
+      "inputSha256": "8f44887e4cfdb28930cbe3da07f013a73d54f4df90b38ceec74f4649eb7c7afc",
+      "clipsSeconds": [
+        [
+          2.38,
+          2.64
+        ]
+      ],
+      "editNote": "떼는 긴 동작 제외, 테이블에 붙이는 마지막 동작만 선택",
+      "gain": 0.291683,
+      "outputDurationSeconds": 0.26,
+      "outputSha256": "7286a9feab8ad1419164e7668b62d2e34a49caebfd9f413209dcfd5ae17b0dd3",
+      "originalFilename": "474580__keegan_miner__sticky-note.mp3",
+      "importedOn": "2026-12-08",
+      "downloadMethod": "User downloaded the original file from the source page; imported without modifying the supplied file"
+    },
+    {
+      "file": "tape-place.wav",
+      "title": "brush.wav",
+      "author": "Reitanna",
+      "sourcePage": "https://freesound.org/people/Reitanna/sounds/332666/",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "retrievedOn": "2026-12-08",
+      "inputFile": "sources/332666__reitanna__brush.wav",
+      "sourceKind": "Freesound original download supplied by user",
+      "inputSha256": "758c3199368c15e3aeb38624156e8c30e4d436f94fd95a77b2f37b9991d898e1",
+      "clipsSeconds": [
+        [
+          0,
+          0.37
+        ]
+      ],
+      "editNote": "사용자가 지정한 초반 0.00–0.37초의 약한 스륵 구간만 사용; 뒤의 큰 마찰음 제외, 음량 배율 60% 유지",
+      "gain": 2.4,
+      "outputDurationSeconds": 0.37,
+      "outputSha256": "243cc0a71b31e94614a309dae10c345fec2f21f72ea0538f73cf63a03cc175a6",
+      "originalFilename": "332666__reitanna__brush.wav",
+      "importedOn": "2026-12-08",
+      "downloadMethod": "User downloaded the original file from the source page; imported without modifying the supplied file",
+      "volumeScale": 0.6
+    },
+    {
+      "file": "photo-place.wav",
+      "title": "Card slide",
+      "author": "BapttX",
+      "sourcePage": "https://freesound.org/people/BapttX/sounds/843344/",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "retrievedOn": "2026-12-08",
+      "inputFile": "sources/843344__bapttx__card-slide.wav",
+      "sourceKind": "Freesound original download supplied by user",
+      "inputSha256": "0a3c112bb7decb805088ff741cb1fceb76f14814f7cf776e241c0879790719b7",
+      "clipsSeconds": [
+        [
+          0.2,
+          0.51
+        ]
+      ],
+      "editNote": "앞쪽 접촉음 제외, 카드가 미끄러지는 구간 유지",
+      "gain": 0.817332,
+      "outputDurationSeconds": 0.31,
+      "outputSha256": "817de230300312d148cddf0b2c24aaf0c308771796bde753b1a7ce826614bfa3",
+      "originalFilename": "843344__bapttx__card-slide.wav",
+      "importedOn": "2026-12-08",
+      "downloadMethod": "User downloaded the original file from the source page; imported without modifying the supplied file"
+    },
+    {
+      "file": "paper-place.wav",
+      "title": "UI Hover Soft Air",
+      "author": "Qvantor",
+      "sourcePage": "https://freesound.org/people/Qvantor/sounds/878239/",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "retrievedOn": "2026-12-08",
+      "inputFile": "sources/878239__qvantor__ui-hover-soft-air.wav",
+      "sourceKind": "Freesound original download supplied by user",
+      "inputSha256": "aa99801ec7b5703e461fe0db1005c56df80829af7e030d69a4155b0986fca80c",
+      "clipsSeconds": [
+        [
+          0,
+          0.157
+        ]
+      ],
+      "editNote": "짧은 원본 전체 유지",
+      "gain": 0.733851,
+      "outputDurationSeconds": 0.15700680272108844,
+      "outputSha256": "e2fa7709b617c977d745a85003c7a3930c35d7341eaf5779a5c2d44f238f5fb9",
+      "originalFilename": "878239__qvantor__ui-hover-soft-air.wav",
+      "importedOn": "2026-12-08",
+      "downloadMethod": "User downloaded the original file from the source page; imported without modifying the supplied file"
+    },
+    {
+      "file": "save-complete.wav",
+      "title": "Paper Scrawling",
+      "author": "jackyyang09",
+      "sourcePage": "https://freesound.org/people/jackyyang09/sounds/476840/",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "retrievedOn": "2026-12-08",
+      "inputFile": "sources/476840__jackyyang09__paper-scrawling.wav",
+      "sourceKind": "Freesound original download supplied by user",
+      "inputSha256": "ca6857ec08cd7fa804df80dab4c96b2519dd3d20285614606c91e767b03d2dc0",
+      "clipsSeconds": [
+        [
+          0,
+          0.418
+        ]
+      ],
+      "editNote": "원본의 필기와 마지막 탭 유지",
+      "upstreamSources": [
+        "https://freesound.org/people/Tomoyo%20Ichijouji/sounds/211247/",
+        "https://freesound.org/people/HarryPeeks/sounds/339951/"
+      ],
+      "gain": 0.314828,
+      "outputDurationSeconds": 0.4180045351473923,
+      "outputSha256": "6cb61d6a88a7e0a52b8795326152aba7ad3feb6ee0ba90ae9dc79053afa98cf9",
+      "originalFilename": "476840__jackyyang09__paper-scrawling.wav",
+      "importedOn": "2026-12-08",
+      "downloadMethod": "User downloaded the original file from the source page; imported without modifying the supplied file"
+    },
+    {
+      "file": "intro-pop.wav",
+      "title": "BubblePopping",
+      "author": "Sess8it",
+      "sourcePage": "https://freesound.org/people/Sess8it/sounds/762781/",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "retrievedOn": "2026-12-08",
+      "inputFile": "sources/762781__sess8it__bubblepopping.mp3",
+      "sourceKind": "Freesound original download supplied by user",
+      "inputSha256": "7e8ceb98abc7c5893abad4b193ab0f373a95f627decc84915cc1ca633661bf6b",
+      "clipsSeconds": [
+        [
+          0,
+          0.353
+        ]
+      ],
+      "volumeScale": 0.6,
+      "editNote": "모아 등장 효과선에 맞춘 비눗방울 팝; 짧은 원본 전체",
+      "originalFilename": "762781__sess8it__bubblepopping.mp3",
+      "importedOn": "2026-12-08",
+      "downloadMethod": "User downloaded the original file from the source page; imported without modifying the supplied file",
+      "gain": 0.457415,
+      "outputDurationSeconds": 0.35299319727891154,
+      "outputSha256": "d91cc906cabacc806628731ca43c10b9230dea335aaf016e6311ab019273110d"
+    },
+    {
+      "file": "intro-writing.wav",
+      "title": "Writing with pencil 2",
+      "author": "fthgurdy",
+      "sourcePage": "https://freesound.org/people/fthgurdy/sounds/376705/",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "retrievedOn": "2026-12-08",
+      "inputFile": "sources/376705__fthgurdy__writing-with-pencil-2.wav",
+      "sourceKind": "Freesound original download supplied by user",
+      "inputSha256": "6e372fc226097613c5557bee74550f6db9b83c2e5b56e7982fd82907a3072581",
+      "clipsSeconds": [
+        [
+          0.8,
+          1.04
+        ]
+      ],
+      "volumeScale": 0.7,
+      "editNote": "초반 무음 이후 연필 마찰 구간 0.8–1.04초; 글자별 재생 후 획 완료 시 중지",
+      "originalFilename": "376705__fthgurdy__writing-with-pencil-2.wav",
+      "importedOn": "2026-12-08",
+      "downloadMethod": "User downloaded the original file from the source page; imported without modifying the supplied file",
+      "gain": 2.8,
+      "outputDurationSeconds": 0.24,
+      "outputSha256": "72f08f00d2163bd917bdd721caf0fd731f395cdef87bb601910f6af8941d0829"
+    },
+    {
+      "file": "button-click.wav",
+      "title": "UI Button Click",
+      "author": "benzix2",
+      "sourcePage": "https://freesound.org/people/benzix2/sounds/467951/",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "retrievedOn": "2026-12-08",
+      "inputFile": "sources/467951__benzix2__ui-button-click.ogg",
+      "sourceKind": "Freesound original download supplied by user",
+      "inputSha256": "bfbd551569a14e60728c91e4b5b5100a2b33f3bb647c71407c84ea5c7f17f362",
+      "clipsSeconds": [
+        [
+          0,
+          0.123
+        ]
+      ],
+      "volumeScale": 0.25,
+      "editNote": "짧은 원본 전체, 일반 버튼용으로 음량 배율 25% 적용",
+      "originalFilename": "467951__benzix2__ui-button-click.ogg",
+      "importedOn": "2026-12-08",
+      "downloadMethod": "User downloaded the original file from the source page; imported without modifying the supplied file",
+      "gain": 0.168279,
+      "outputDurationSeconds": 0.12299319727891156,
+      "outputSha256": "6b670b4acb193017ddbf66753c7dc6903b068aaf6fb788e079acf4e90f134960"
+    }
+  ]
+}

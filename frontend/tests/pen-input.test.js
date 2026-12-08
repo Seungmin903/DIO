@@ -25,7 +25,7 @@ const { code } = expo('@babel/core').transformSync(readFileSync(new URL('../src/
 function fixture(kind, zoom = 1, straightAssist = true, web = false, realStylus = false) {
   let handlers, timer, cursor = 0, tree, strokeSequence = 0
   const refs = [], effects = [], cleanups = []
-  const actions = [], converted = []
+  const actions = [], converted = [], soundEvents = []
   const module = { exports: {} }
   const stylusModule = { exports: {} }
   if (realStylus) {
@@ -46,6 +46,7 @@ function fixture(kind, zoom = 1, straightAssist = true, web = false, realStylus 
       useLayoutEffect: (fn, deps) => { const i = cursor++; if (!effects[i] || deps.some((v, n) => v !== effects[i][n])) { fn(); effects[i] = deps } },
     }
     if (id === 'react-native') return { Platform: { OS: web ? 'web' : 'ios' }, View: 'view', StyleSheet: { create: (v) => v } }
+    if (id.endsWith('/useWritingSounds.js')) return { useWritingSounds: () => Object.fromEntries(['begin', 'move', 'end', 'stop'].map(name => [name, (...args) => soundEvents.push([name, ...args])])) }
     if (id.endsWith('/useStylusTouchBridge')) return { useStylusTouchBridge: () => undefined }
     if (id.endsWith('/usePan')) return { usePan: (value) => { handlers = value; return {} } }
     if (id.endsWith('/constants')) return { PAGE_WIDTH: 1188, PAGE_HEIGHT: 840 }
@@ -74,7 +75,7 @@ function fixture(kind, zoom = 1, straightAssist = true, web = false, realStylus 
   new Function('require', 'module', 'exports', code)(load, module, module.exports)
   const render = (next = {}) => { cursor = 0; tree = module.exports.default({ zoom, straightAssist, dispatch: (a) => actions.push(a), settings: { kind, color: '#123456', width: 4 }, ...next }) }
   render()
-  return { get handlers() { return handlers }, get pointers() { return tree.props }, get store() { return tree.props.children.props.store }, stylus: stylusModule.exports, actions, converted, render, unmount: () => cleanups.forEach(fn => fn()), hold: () => { const callback = timer; timer = null; callback?.() } }
+  return { get handlers() { return handlers }, get pointers() { return tree.props }, get store() { return tree.props.children.props.store }, stylus: stylusModule.exports, actions, converted, soundEvents, render, unmount: () => cleanups.forEach(fn => fn()), hold: () => { const callback = timer; timer = null; callback?.() } }
 }
 
 test('색 선택·취소는 기록하지 않고 확정된 실제 획 색을 한 번만 전달한다', () => {
@@ -626,4 +627,24 @@ test('붓펜: 저장된 획 외곽선의 몸통 굵기가 쓰는 중과 같다',
   const body = (path, x0) => { const ys = [...path.matchAll(/(-?[\d.]+) (-?[\d.]+)/g)].filter(m => Math.abs(Number(m[1]) - x0) < 20).map(m => Number(m[2])); return Math.max(...ys) - Math.min(...ys) }
   const stroke = f.actions[0].objects[0]
   assert.ok(Math.abs(body(live, 180) - body(saved, 180 - stroke.x)) < 0.2, `${body(live, 180)} ${body(saved, 180 - stroke.x)}`)
+})
+
+
+test('필기음은 실제 획의 화면 좌표로 움직이고 release·취소·도구 정책 변경에 정지한다', () => {
+  const f = fixture('ball', 2, false)
+  f.handlers.onStart({ locationX: 20, locationY: 30, timeStamp: 100 })
+  assert.equal(f.soundEvents.at(-1)[0], 'begin')
+  assert.equal(f.soundEvents.at(-1)[1], 'ball')
+  f.handlers.onMove(40, 0, { timeStamp: 116 })
+  assert.equal(f.soundEvents.at(-1)[0], 'move')
+  assert.equal(f.soundEvents.at(-1)[1].x, 60)
+  const moves = f.soundEvents.filter(e => e[0] === 'move').length
+  f.handlers.onMove(50, 0, { timeStamp: 132, isRelease: true })
+  assert.equal(f.soundEvents.filter(e => e[0] === 'move').length, moves)
+  f.handlers.onEnd({ cancelled: true })
+  assert.deepEqual(f.soundEvents.at(-1), ['end', { cancelled: true }])
+  f.render({ settings: { kind: 'pencil', width: 4 } })
+  assert.equal(f.soundEvents.at(-1)[0], 'stop')
+  f.unmount()
+  assert.equal(f.soundEvents.some(e => e[0] === 'stop'), true)
 })

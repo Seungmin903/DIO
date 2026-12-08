@@ -1,0 +1,53 @@
+{
+  "title": "Sharpie Straight lines",
+  "author": "Sadiquecat",
+  "sourcePage": "https://freesound.org/people/Sadiquecat/sounds/850820/",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "originalFilename": "850820__sadiquecat__sharpie-straight-lines.wav",
+  "sourceSha256": "74204f4dd77d2e0d29f1af199fc87109b69d41762687f45485a31b206d3a4a0c",
+  "clipsSeconds": [
+    [
+      5.12,
+      5.46
+    ],
+    [
+      7.0,
+      7.46
+    ],
+    [
+      9.44,
+      9.9
+    ],
+    [
+      15.0,
+      15.33
+    ]
+  ],
+  "crossfadeMs": 80,
+  "crossfade": "equal-power, including circular join",
+  "bandpassHz": [
+    180,
+    5500
+  ],
+  "envelopeWindowMs": 50,
+  "envelopeGainRange": [
+    0.5,
+    2
+  ],
+  "targetRmsDbfs": -35,
+  "peakCeiling": 0.1,
+  "sampleRate": 44100,
+  "channels": 1,
+  "bitDepth": 16,
+  "loopDurationSeconds": 1.27,
+  "previewDurationSeconds": 8,
+  "minimum20msRmsDbfs": -36.1,
+  "maximum20msRmsDbfs": -34.12,
+  "seamDeltaPcm": 601,
+  "appConnected": false,
+  "files": {
+    "sharpie-sustain-loop.wav": "0d12bb5787e8b04a107058fd98fa71e35819d6b49cac6fd2ce1c88f17e1491b4",
+    "sharpie-sustain-preview-8s.wav": "85c0978bc9077ff932995bfc91f7286e378fda2dfc6b8902c252e488e6ed31df"
+  }
+}

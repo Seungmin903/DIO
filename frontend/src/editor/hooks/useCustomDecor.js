@@ -416,6 +416,8 @@ export function useCustomDecor() {
     renameTapeFolder,
     removeTapeFolder,
     addTape,
+    // 폴더 id는 즉시 반환하되 완료음은 이 저장 결과를 기다린다.
+    whenSaved: () => cached ? latestSave : Promise.resolve(false),
     checkTapeCapacity,
     removeTape,
     renameTape,

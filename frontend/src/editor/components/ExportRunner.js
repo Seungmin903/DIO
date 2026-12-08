@@ -1,3 +1,4 @@
+import { exportWasSaved, allExportsSaved } from '../../shared/soundEffects/effectPolicy.js'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { StyleSheet, View, useWindowDimensions } from 'react-native'
 import { colors } from '../../shared/theme'
@@ -47,11 +48,12 @@ export default function ExportRunner({ job, onProgress, onFinish }) {
         owned.push(output)
         if (signal.aborted) return
         try {
-          const message = savedMessage(await savePngFile(output, job.snapshot.fileName, { picker: false }), 'PNG')
+          const outcome = await savePngFile(output, job.snapshot.fileName, { picker: false })
+          const message = savedMessage(outcome, 'PNG')
           if (job.snapshot.region && (output.diagnostics?.upscaled || output.diagnostics?.rasterWarnings?.length)) {
-            return `${message} 확대된 글씨나 사진이 흐릴 수 있어요.`
+            return { message: `${message} 확대된 글씨나 사진이 흐릴 수 있어요.`, saved: exportWasSaved(outcome) }
           }
-          return message
+          return { message, saved: exportWasSaved(outcome) }
         }
         catch (error) { throw new Error(pngSaveError(error)) }
       }
@@ -60,7 +62,10 @@ export default function ExportRunner({ job, onProgress, onFinish }) {
         const weights = { decode: [0, 0.25], capture: [0.25, 0.6], encode: [0.85, 0.15] }
         const output = await createPageGif(job.snapshot, { renderFrame, signal, onProgress: ({ phase, done, total }) => progress(weights[phase][0] + weights[phase][1] * (total ? done / total : 0)) })
         owned.push(output)
-        try { return savedMessage(await saveGifFile(output, job.snapshot.fileName, { picker: false }), 'GIF') }
+        try {
+          const outcome = await saveGifFile(output, job.snapshot.fileName, { picker: false })
+          return { message: savedMessage(outcome, 'GIF'), saved: exportWasSaved(outcome) }
+        }
         catch (error) { throw new Error(pngSaveError(error)) }
       }
       // PDF: 페이지가 많으면 여러 파일을 차례로 만든 뒤 차례로 저장한다
@@ -73,18 +78,20 @@ export default function ExportRunner({ job, onProgress, onFinish }) {
         before += snapshot.pages.length
       }
       let outcome
+      const outcomes = []
       for (const [index, output] of outputs.entries()) {
         progress(0.95 + 0.05 * index / outputs.length)
         await new Promise(resolve => setTimeout(resolve, 0))
         if (signal.aborted) return
 
         try { outcome = await savePdfFile(output, { picker: false }) } catch (error) { throw new Error(pdfSaveError(error)) }
-        if (outcome.status === 'cancelled') return pdfSaveMessage(outcome)
+        outcomes.push(outcome)
+        if (outcome.status === 'cancelled') return { message: pdfSaveMessage(outcome), saved: false }
         progress(0.95 + 0.05 * (index + 1) / outputs.length)
       }
-      return outputs.length > 1 ? `PDF ${outputs.length}개 · ${pdfSaveMessage(outcome)}` : pdfSaveMessage(outcome)
+      return { message: outputs.length > 1 ? `PDF ${outputs.length}개 · ${pdfSaveMessage(outcome)}` : pdfSaveMessage(outcome), saved: allExportsSaved(outcomes) }
     }
-    run().then((message) => { if (!signal.aborted) callbacks.current.onFinish({ message }) })
+    run().then((result) => { if (!signal.aborted) callbacks.current.onFinish(result ?? { saved: false }) })
       .catch((error) => { if (!signal.aborted) callbacks.current.onFinish({ error: error?.message || '내보내지 못했어요. 다시 시도해 주세요.' }) })
       .finally(() => owned.forEach((output) => { try { output.dispose() } catch {} }))
     return () => { alive.current = false; controller.abort() }

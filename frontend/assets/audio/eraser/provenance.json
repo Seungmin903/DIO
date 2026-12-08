@@ -1,0 +1,23 @@
+{
+  "title": "erasing with eraser on paper.wav",
+  "author": "123jorre456",
+  "sourcePage": "https://freesound.org/people/123jorre456/sounds/46627/",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "inputFile": "sources/46627__123jorre456__erasing-with-eraser-on-paper.wav",
+  "inputSha256": "54b33389426118f0227deb9bb376785afc52b88f0c359de12731501056262794",
+  "outputFile": "eraser.wav",
+  "outputSha256": "d2ac3a13eb3a2196c597ee41e3c4562f976b309254e852b018534d6bce258c31",
+  "selectionSeconds": [
+    0.5,
+    2.0
+  ],
+  "durationSeconds": 1.45,
+  "gain": 1.1,
+  "channels": 2,
+  "sampleRate": 44100,
+  "bitDepth": 16,
+  "crossfadeMs": 50,
+  "approvedPreview": "../previews/eraser/eraser-long-loop-1.45s.wav",
+  "edit": "Approved 1.45s loop: original 0.5-2.0s, same 10 percent gain, 50ms circular linear crossfade; no normalization, compression or appended silence"
+}

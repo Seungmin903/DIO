@@ -4,6 +4,7 @@ import { colors } from '../../shared/theme'
 import { usePan } from '../hooks/usePan'
 import { createEraserSession, ERASER_RADIUS, normalizeEraserSize } from '../utils/eraser.js'
 import { startPenMeasurement } from '../utils/penPerformance.js'
+import { useEraserSounds } from '../../shared/soundEffects/useEraserSounds.js'
 
 // 렌더링 환경에 requestAnimationFrame이 없으면(Node 테스트 등) 기다리지 않고 바로 실행한다.
 const requestFrame = (callback) => (typeof requestAnimationFrame === 'function' ? requestAnimationFrame(callback) : (callback(), 0))
@@ -16,6 +17,7 @@ export const eraserPreviewInterval = (platform, compact) => platform === 'ios' &
  * 지나가는 구간마다 바로 지워 onPlannerPreview(기록)로 보여 주고, 손을 떼면 획 지우기와 한 번의 되돌리기로 묶어 확정한다.
  */
 export default function EraserInput({ objects, zoom, dispatch, onPreview, compact = false, diameter = ERASER_RADIUS * 2, mode = 'stroke', target = 'all', planner, onPlannerErase, onPlannerPreview }) {
+  const sounds = useEraserSounds()
   const gesture = useRef(null)
   const frame = useRef(null)
   const pending = useRef(null)
@@ -51,6 +53,7 @@ export default function EraserInput({ objects, zoom, dispatch, onPreview, compac
     })
   }
   const reset = (measurement = null) => {
+    sounds.stop()
     gesture.current = null
     if (frame.current) cancelFrame(frame.current)
     frame.current = null
@@ -63,9 +66,10 @@ export default function EraserInput({ objects, zoom, dispatch, onPreview, compac
   useEffect(() => () => { gesture.current?.measurement?.end({ cancelled: true, reason: 'unmount' }); gesture.current?.session.finish(true); reset() }, [])
   const erasePlanner = points => {
     const g = gesture.current
-    if (!g || !onPlannerErase || target !== 'all') return
+    if (!g || !onPlannerErase || target !== 'all') return false
     const next = onPlannerErase(g.planner, points)
-    if (next) { g.planner = next; g.plannerShown = false }
+    if (next && next !== g.planner) { g.planner = next; g.plannerShown = false; return true }
+    return false
   }
   const handlers = usePan({
     onStart: (event) => {
@@ -78,9 +82,10 @@ export default function EraserInput({ objects, zoom, dispatch, onPreview, compac
       const session = createEraserSession(objects, normalizeEraserSize(diameter) / 2, mode, target)
       if (measurement) measurement.record('eraserSetupMs', measurement.clock() - setupStarted)
       gesture.current = { start, previous: start, session, measurement, planner, plannerShown: true }
-      erasePlanner([start])
+      const plannerChanged = erasePlanner([start])
       const started = measurement?.clock()
       const ids = session.move(start)
+      sounds.update(plannerChanged || session.revision > 0)
       if (measurement) measurement.record('eraserMoveMs', measurement.clock() - started)
       preview(start, ids)
     },
@@ -91,8 +96,11 @@ export default function EraserInput({ objects, zoom, dispatch, onPreview, compac
       g.measurement?.move(event)
       const next = { x: g.start.x + dx / zoom, y: g.start.y + dy / zoom }
       const started = g.measurement?.clock()
-      erasePlanner([g.previous, next])
+      const revision = g.session.revision
+      const moving = Math.hypot(next.x - g.previous.x, next.y - g.previous.y) * zoom >= 0.25
+      const plannerChanged = erasePlanner([g.previous, next])
       const ids = g.session.move(g.previous, next)
+      sounds.update(moving && (plannerChanged || g.session.revision > revision))
       if (g.measurement) g.measurement.record('eraserMoveMs', g.measurement.clock() - started)
       preview(next, ids)
       g.previous = next

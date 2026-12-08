@@ -1,0 +1,52 @@
+{
+  "title": "1_Highlighter.wav",
+  "author": "15GPanskaZacekSamuel",
+  "sourcePage": "https://freesound.org/people/15GPanskaZacekSamuel/sounds/461809/",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "originalFilename": "461809__15gpanskazaceksamuel__1_highlighter.wav",
+  "sourceSha256": "617136c0fd3a2581a864ae70402eba930c352f76df400d471cb6e1d9c232ec80",
+  "clipsSeconds": [
+    [
+      0.82,
+      1.36
+    ],
+    [
+      2.9,
+      3.4
+    ],
+    [
+      0.96,
+      1.35
+    ],
+    [
+      3.08,
+      3.43
+    ]
+  ],
+  "crossfadeMs": 80,
+  "crossfade": "equal-power, including circular join",
+  "sampleRate": 44100,
+  "channels": 1,
+  "bitDepth": 16,
+  "bandpassHz": [
+    180,
+    5000
+  ],
+  "segmentTargetRmsDbfs": -34,
+  "peakCeiling": 0.1,
+  "offsetLayer": {
+    "offsetSeconds": 0.37,
+    "gain": 0.4
+  },
+  "outputTargetRmsDbfs": -35,
+  "loopDurationSeconds": 1.46,
+  "previewDurationSeconds": 8,
+  "minimum20msRmsDbfs": -43.46,
+  "seamDeltaPcm": 358,
+  "files": {
+    "highlighter-loop.wav": "8eafe85f8974c350107636c35bd88180977a1ea9718fa8a649667e144ec8eeba",
+    "highlighter-preview-8s.wav": "f424cec5db3d5594693e9d666981852d0c9265694b0cb0f4f0c89e9ed1386e86"
+  },
+  "appConnected": false
+}

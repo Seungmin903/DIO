@@ -4,6 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { notificationSender } from '../src/notifications/notificationPresentation.js';
 import * as validation from '../src/sharing/sharingContracts.js';
+import * as buttonEffect from '../src/shared/soundEffects/buttonEffect.js';
 const require = createRequire(import.meta.url),
   expo = createRequire(require.resolve('expo/package.json')),
   babel = expo('@babel/core');
@@ -75,6 +76,7 @@ function setup(runtime = {}, photoPicker, initialRequest = { mode: 'invitations'
     native[name] = name;
   const mocks = {
     react,
+    '../shared/soundEffects/buttonEffect': buttonEffect,
     'react-native': native,
     'react-native-safe-area-context': { SafeAreaView: 'safe' },
     '../shared/useFormFactor': { useFormFactor: () => ({ isPhone: false }) },

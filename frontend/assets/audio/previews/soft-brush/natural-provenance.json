@@ -1,0 +1,14 @@
+{
+  "sourcePage": "https://freesound.org/people/Vrymaa/sounds/753283/",
+  "author": "Vrymaa",
+  "license": "CC0-1.0",
+  "sourceSha256": "9fd44f65cb8fcfa9fcba45b18f6188f18be17d7be3224a97adf3a58bc89c0510",
+  "selectionSeconds": [
+    21.95,
+    22.75
+  ],
+  "method": "Single original segment, gentle gain leveling, 25ms circular linear crossfade only; no granular overlap, synthesized noise or time stretching",
+  "durationSeconds": 8,
+  "appConnected": false,
+  "outputSha256": "73b9e8bc9219f51abc49b4f3b6ed0b96f018bb02700d60877feb80250526c162"
+}

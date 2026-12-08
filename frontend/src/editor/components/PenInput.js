@@ -19,6 +19,7 @@ import { createPenMotion, penEventTime } from '../utils/penMotion.js'
 import { endHookLength, trimEndHook } from '../utils/penHook.js'
 import { isSameIOSPenContact, setPenPointerActive } from '../utils/stylus'
 import { penMaterialSeed } from '../utils/penMaterials.js'
+import { useWritingSounds } from '../../shared/soundEffects/useWritingSounds.js'
 
 // 렌더링 환경에 requestAnimationFrame이 없으면(Node 테스트 등) 기다리지 않고 바로 실행한다.
 const requestFrame = (callback) => (typeof requestAnimationFrame === 'function' ? requestAnimationFrame(callback) : (callback(), 0))
@@ -30,6 +31,7 @@ const atPenTip = (last, before, tip) => ({ ...last, ...tip, inkDistance: (before
 // onPlannerStroke(points, settings): 스터디 플래너 속지가 획을 칸 기록으로 받았으면 true (획을 남기지 않는다)
 // onFingerTap(점): 펜만 그리는 설정에서 손가락으로 톡 누른 자리(페이지 좌표). 속지 칸 입력(플래너 할 일 · 체크 · 시간 등)에 쓴다(지라 828)
 export default function PenInput({ zoom, dispatch, pageWidth = PAGE_WIDTH, pageHeight = PAGE_HEIGHT, settings = DEFAULT_PEN_SETTINGS, straightAssist = true, objectCount = 0, onPlannerStroke, onStrokeCommitted, onFingerTap }) {
+  const writingSounds = useWritingSounds()
   const gesture = useRef(null)
   const previewFrame = useRef(null)
   const pendingPreview = useRef(null)
@@ -68,6 +70,7 @@ export default function PenInput({ zoom, dispatch, pageWidth = PAGE_WIDTH, pageH
     })
   }
   useEffect(() => () => {
+    writingSounds.stop()
     pointer.current.cancel()
     gesture.current?.hold?.cancel()
     gesture.current?.measurement?.end({ cancelled: true, reason: 'unmount' })
@@ -92,6 +95,7 @@ export default function PenInput({ zoom, dispatch, pageWidth = PAGE_WIDTH, pageH
   }
   // 같은 입력 View를 유지하되 좌표계·도구 정책이 바뀌면 진행 획만 취소한다.
   useLayoutEffect(() => {
+    writingSounds.stop()
     pointer.current.cancel()
     gesture.current?.hold?.cancel()
     gesture.current?.measurement?.end({ cancelled: true, reason: 'policy-change' })
@@ -112,6 +116,7 @@ export default function PenInput({ zoom, dispatch, pageWidth = PAGE_WIDTH, pageH
         return
       }
       gesture.current?.hold?.cancel()
+      writingSounds.stop()
       gesture.current?.measurement?.end({ cancelled: true, reason: 'restart' })
       gesture.current = null
       cancelPendingPreview()
@@ -130,6 +135,7 @@ export default function PenInput({ zoom, dispatch, pageWidth = PAGE_WIDTH, pageH
         // 연필도 버전 3: 점마다 속도를 저장해 빠르게 쓴 곳을 옅게 그린다(pencilStroke)
         settings: { ...settings, ...(['fountain', 'felt', 'pencil', 'glass'].includes(settings.kind) && { renderVersion: PEN_MATERIAL_RENDER_VERSION, materialSeed: penMaterialSeed(id) }) }, time, startTime: time, tilt: dynamics.tilt }
       const g = gesture.current
+      writingSounds.begin(settings.kind, { x: start.x * zoom, y: start.y * zoom, time })
       g.measurement = startPenMeasurement({ kind: settings.kind, width: settings.width, zoom, objectCount, straightAssist,
         coordinateBasis: event.coordinateBasis ?? 'responder', inputChannel: event.inputChannel ?? 'responder', inputRecovery: event.recoveredPreviousPointer ? 'pointer-recontact' : null })
       if (straightAssist) g.hold = createHighlighterHold({ start: first, zoom, onStraight: (points) => {
@@ -147,6 +153,7 @@ export default function PenInput({ zoom, dispatch, pageWidth = PAGE_WIDTH, pageH
       const event = withStylusSensor(raw)
       g.measurement?.move(event)
       if (event.touches?.length > 1) {
+        writingSounds.stop()
         g.hold?.cancel()
         g.measurement?.end({ cancelled: true, reason: 'multi-touch' })
         gesture.current = null
@@ -164,6 +171,7 @@ export default function PenInput({ zoom, dispatch, pageWidth = PAGE_WIDTH, pageH
       const elapsed = Math.max(1, now - g.time)
       const distance = Math.hypot(next.x - last.x, next.y - last.y)
       const speed = distance / elapsed
+      if (!event.isRelease) writingSounds.move({ x: next.x * zoom, y: next.y * zoom, time: now }, { inside: !outside })
       // 속도 배율은 화면 속도(px/ms)로 정한다. 확대해서 써도 같은 손놀림이면 같은 굵기다
       const pressure = g.pressure.sample(event, speed * zoom, elapsed)
       const metadata = { pressure, time: now - g.startTime, speed: Math.min(20, speed) }
@@ -201,6 +209,7 @@ export default function PenInput({ zoom, dispatch, pageWidth = PAGE_WIDTH, pageH
       schedulePreview(g)
     },
     onEnd: ({ cancelled, reason }) => {
+      writingSounds.end({ cancelled })
       const g = gesture.current
       g?.hold?.cancel()
       gesture.current = null

@@ -1,0 +1,60 @@
+{
+  "sounds": [
+    {
+      "file": "pencil.wav",
+      "title": "Pencil stroke slow soft",
+      "author": "Trtle.T",
+      "sourcePage": "https://freesound.org/people/Trtle.T/sounds/809937/",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "inputFile": "../previews/pencil/pencil-sustain-loop.wav",
+      "inputSha256": "6d3dc2050ea05777fe882b6ee810fce65ed6165b9b5f2aecd01fd1798bd25c7b",
+      "sourceProvenance": "../previews/pencil/provenance.json",
+      "editNote": "Approved seamless loop copied byte-for-byte",
+      "durationSeconds": 2.24,
+      "outputSha256": "6d3dc2050ea05777fe882b6ee810fce65ed6165b9b5f2aecd01fd1798bd25c7b"
+    },
+    {
+      "file": "ball.wav",
+      "title": "pen stroke.mp3",
+      "author": "sirrealist2",
+      "sourcePage": "https://freesound.org/people/sirrealist2/sounds/278193/",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "inputFile": "../previews/pen-stroke-selected/pen-stroke-extended-soft-end-1.54s.wav",
+      "inputSha256": "6b18c7e8a2afc6a46f00d0ebd98b6f2a91265b6c2778294d624988ee80bc2752",
+      "sourceProvenance": "../previews/pen-stroke-selected/extended-provenance.json",
+      "editNote": "Approved extended pen middle 0.30-1.40s; 80ms circular equal-power crossfade; onset/tail excluded",
+      "durationSeconds": 1.02,
+      "outputSha256": "c63448d36227cdcd75e6ae6f08e158d4dc56ba8025d911fec09a6bc0a7ef5cfb"
+    },
+    {
+      "file": "marker.wav",
+      "title": "Sharpie Straight lines",
+      "author": "Sadiquecat",
+      "sourcePage": "https://freesound.org/people/Sadiquecat/sounds/850820/",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "inputFile": "../previews/sharpie/sharpie-sustain-loop.wav",
+      "inputSha256": "0d12bb5787e8b04a107058fd98fa71e35819d6b49cac6fd2ce1c88f17e1491b4",
+      "sourceProvenance": "../previews/sharpie/provenance.json",
+      "editNote": "Approved seamless loop copied byte-for-byte",
+      "durationSeconds": 1.27,
+      "outputSha256": "0d12bb5787e8b04a107058fd98fa71e35819d6b49cac6fd2ce1c88f17e1491b4"
+    },
+    {
+      "file": "brush.wav",
+      "title": "Paintbrush Hairbrush - Soft brush",
+      "author": "Vrymaa",
+      "sourcePage": "https://freesound.org/people/Vrymaa/sounds/753283/",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "inputFile": "../previews/soft-brush/soft-brush-single-stroke-soft-end.wav",
+      "inputSha256": "b4e7a41a0c7d7c6d98901dc047c9764d73d85dfbeb614c348628a48ca53992e3",
+      "sourceProvenance": "../previews/soft-brush/soft-end-provenance.json",
+      "editNote": "Approved soft-end brush middle 0.20-3.50s; 80ms circular equal-power crossfade; startup/fade and terminal kick excluded",
+      "durationSeconds": 3.22,
+      "outputSha256": "cc912bf875a6710b539f45318d844f85bbce35c01b9bae332dd0929da3a3d6ba"
+    }
+  ]
+}

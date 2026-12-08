@@ -1,0 +1,23 @@
+{
+  "title": "Paintbrush Hairbrush - Soft brush",
+  "author": "Vrymaa",
+  "sourcePage": "https://freesound.org/people/Vrymaa/sounds/753283/",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "sourceSha256": "9fd44f65cb8fcfa9fcba45b18f6188f18be17d7be3224a97adf3a58bc89c0510",
+  "clipSeconds": [
+    8,
+    10
+  ],
+  "gain": 1.0,
+  "crossfadeMs": 120,
+  "note": "Original recording only; no synthesis, time stretching, equalization or silence removal.",
+  "loopDurationSeconds": 1.88,
+  "seamDeltaPcm": 63,
+  "appConnected": false,
+  "files": {
+    "soft-brush-8-10s.wav": "344d0cf1459c980214c8e36c57bf09aca3574eb0e2cf9fdbfe81e4ed0c7d4607",
+    "soft-brush-loop.wav": "57ceead790cdf8e8131ddd2fb0c97266c4910c7867afa201a7aac939bec9588a",
+    "soft-brush-preview-8s.wav": "5bb6991aa75237ab04a8012dfe5edb7e395e4c1505ad13cd08b94e1f859bc77f"
+  }
+}

@@ -15,7 +15,7 @@ const { code } = fromExpo('@babel/core').transformSync(readFileSync(new URL('../
 })
 function input(zoom = 1, diameter, props = {}) {
   let handlers
-  const actions = [], previews = []
+  const actions = [], previews = [], sounds = [], order = []
   const module = { exports: {} }
   const load = (name) => {
     if (name === 'react-native') return { StyleSheet: { create: (style) => style }, View: ({ children }) => React.createElement('div', null, children) }
@@ -23,14 +23,15 @@ function input(zoom = 1, diameter, props = {}) {
     if (name === '../hooks/usePan') return { usePan: (value) => { handlers = value; return {} } }
     if (name === '../utils/eraser.js') return eraser
     if (name === '../utils/penPerformance.js') return { startPenMeasurement: () => null }
+    if (name === '../../shared/soundEffects/useEraserSounds.js') return { useEraserSounds: () => ({ update: changed => sounds.push(changed), stop: () => { sounds.push(false); order.push('stop') } }) }
     return require(name)
   }
   new Function('require', 'module', 'exports', code)(load, module, module.exports)
   renderToStaticMarkup(React.createElement(module.exports.default, {
     zoom, diameter, objects: [createStroke([{ x: 100, y: 50 }, { x: 100, y: 150 }], { id: 'stroke', width: 2 })],
-    dispatch: (action) => actions.push(action), onPreview: (ids) => previews.push(ids), ...props,
+    dispatch: (action) => { actions.push(action); order.push('dispatch') }, onPreview: (ids) => previews.push(ids), ...props,
   }))
-  return { handlers, actions, previews, interval: module.exports.eraserPreviewInterval }
+  return { handlers, actions, previews, sounds, order, interval: module.exports.eraserPreviewInterval }
 }
 test('영역 지우기 미리보기 간격은 iOS 태블릿과 폰을 구분한다', () => {
   const { interval } = input()
@@ -109,6 +110,61 @@ test('영역 지우기의 조각 미리보기 제한 중에도 속지 채움은 
   assert.deepEqual(f.actions, [{ type: 'setPlanner', planner: erased }])
 })
 
+test('획·영역 지우기는 지워지는 동안만 소리를 켜고 빈 곳·손 떼기에 끈다', () => {
+  for (const mode of ['stroke', 'area']) {
+    const f = input(1, 24, { mode })
+    f.handlers.onStart({ locationX: 20, locationY: 100 })
+    assert.equal(f.sounds.at(-1), false)
+    f.handlers.onMove(80, 0, {})
+    assert.equal(f.sounds.at(-1), true)
+    assert.deepEqual(f.actions, [])
+    f.handlers.onMove(180, 0, {})
+    f.handlers.onMove(200, 0, {})
+    assert.equal(f.sounds.at(-1), false)
+    f.handlers.onEnd({ cancelled: false })
+    assert.equal(f.sounds.at(-1), false)
+  }
+})
+
+test('같은 획의 새 부분을 영역 지우면 계속 울리지만 같은 자리나 이미 지운 곳은 조용하다', () => {
+  const f = input(1, 24, { mode: 'area' })
+  f.handlers.onStart({ locationX: 100, locationY: 70 })
+  assert.equal(f.sounds.at(-1), true)
+  f.handlers.onMove(0, 35, {})
+  assert.equal(f.sounds.at(-1), true)
+  f.handlers.onMove(0, 35, {})
+  assert.equal(f.sounds.at(-1), false)
+  f.handlers.onMove(0, 0, {})
+  assert.equal(f.sounds.at(-1), false)
+})
+
+test('빈 곳·잘못된 시작은 무음이고 취소·다중 터치는 즉시 정지한다', () => {
+  for (const variant of ['empty', 'cancel', 'multitouch', 'rightclick', 'start-multitouch']) {
+    const f = input()
+    const event = variant === 'rightclick' ? { button: 2 } : variant === 'start-multitouch' ? { touches: [{}, {}] }
+      : { locationX: variant === 'empty' ? 500 : 100, locationY: 100 }
+    f.handlers.onStart(event)
+    if (variant === 'multitouch') f.handlers.onMove(0, 0, { touches: [{}, {}] })
+    f.handlers.onEnd({ cancelled: variant === 'cancel' })
+    assert.equal(f.sounds.at(-1), false, variant)
+    assert.deepEqual(f.actions, [], variant)
+    if (!['cancel', 'multitouch'].includes(variant)) assert.ok(!f.sounds.includes(true))
+  }
+})
+
+test('플래너만 지워져도 재생하고 변화가 없거나 대상 필터에 걸리면 정지한다', () => {
+  for (const target of ['all', 'pen']) {
+    const original = { cells: { a: '#123456' } }, erased = { cells: {} }
+    const f = input(1, 24, { objects: [], target, planner: original,
+      onPlannerErase: current => current === original ? erased : null })
+    f.handlers.onStart({ locationX: 100, locationY: 100 })
+    assert.equal(f.sounds.at(-1), target === 'all')
+    f.handlers.onMove(20, 0, {})
+    assert.equal(f.sounds.at(-1), false)
+    f.handlers.onEnd({ cancelled: true })
+    assert.equal(f.sounds.at(-1), false)
+  }
+})
 
 test('대상 선택은 실제 입력 세션에 전달되고 선택 지우기에서 플래너 기록은 보존된다', () => {
   for (const mode of ['stroke', 'area']) for (const target of ['pen', 'highlighter']) {

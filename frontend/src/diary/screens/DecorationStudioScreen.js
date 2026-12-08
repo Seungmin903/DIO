@@ -1,3 +1,4 @@
+import { useInteractionSounds } from '../../shared/soundEffects/useEditorSounds'
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { Keyboard, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import Header from '../components/Header';
@@ -80,6 +81,7 @@ const TABS = [
 let lastTab = 'fonts';
 
 export default function DecorationStudioScreen({ compact = false, registerBackHandler }) {
+  const playEffect = useInteractionSounds();
   const custom = useCustomDecor();
   const stickerSync = useStickerLibrarySyncStatus(); // 계정 동기화 실패(다른 기기에서 안 보임)를 스티커 탭에 알린다
   const coverSync = useCoverLibrarySyncStatus(); // 내 표지 계정 동기화 실패를 표지 탭에 알린다
@@ -274,7 +276,8 @@ export default function DecorationStudioScreen({ compact = false, registerBackHa
       const images = await pickImages({ usage: 'sticker' });
       if (images.length) {
         try {
-          await custom.addToFolder(targetId, images.map(image => ({ src: image.src, mediaFileId: image.mediaFileId, poster: image.poster, name: image.name, aspect: image.width / image.height })));
+          custom.addToFolder(targetId, images.map(image => ({ src: image.src, mediaFileId: image.mediaFileId, poster: image.poster, name: image.name, aspect: image.width / image.height })));
+          if (await custom.whenSaved()) playEffect('save-complete');
         } catch (error) {
           await discardGeneratedMedia(images).catch(() => {});
           throw error;
@@ -348,6 +351,7 @@ export default function DecorationStudioScreen({ compact = false, registerBackHa
       if (kind === 'paper') {
         const saved = await library.addPaper({ name: result.name, orientation: pdfOrientation(result.pages[0].aspect), pages: result.pages });
         if (!saved) { if (alive.current) setMakeError({ kind, text: saveFailed(kind) }); return; }
+        playEffect('save-complete');
         result = null;
         return;
       }
@@ -379,6 +383,7 @@ export default function DecorationStudioScreen({ compact = false, registerBackHa
       if (!savedIndexes.size) { if (failure) throw failure; if (alive.current) setMakeError({ kind, text: saveFailed(kind) }); return; }
       // 일부만 저장되면 몇 개가 만들어졌는지 알린다(뒤 쪽부터 넣으므로 남는 것은 뒤 쪽 표지다)
       if (savedIndexes.size < chosen.length && alive.current) setMakeError({ kind, text: `표지 ${chosen.length}개 중 ${savedIndexes.size}개만 만들었어요. 나머지 쪽은 PDF를 다시 골라 만들어 주세요.` });
+      if (savedIndexes.size === chosen.length) playEffect('save-complete');
       // 표지는 고른 쪽 그림만 쓰므로 나머지 쪽 그림과 원본 PDF 는 바로 지운다
       discardPdfImport({ pages: result.pages.filter((_, index) => !savedIndexes.has(index)), sourceId: result.sourceId }).catch(() => {});
       result = null;
@@ -412,6 +417,7 @@ export default function DecorationStudioScreen({ compact = false, registerBackHa
       const base = coverWithPdfPage(newDiaryCover(), photo);
       const saved = await library.addCover({ name: item.name || `사진 ${last + 1}`, orientation, cover: { ...base, photo: { ...base.photo, crop } } });
       if (!saved) { discardGeneratedMedia([item]).catch(() => {}); if (alive.current) setMakeError({ kind: 'cover', text: saveFailed('cover') }); }
+      else playEffect('save-complete');
     } catch (failure) {
       if (alive.current) setMakeError({ kind: 'cover', text: mediaFailureMessage(failure) });
     } finally { if (alive.current) setMaking(null); }
@@ -556,10 +562,12 @@ export default function DecorationStudioScreen({ compact = false, registerBackHa
     {(tool === 'split' || tool === 'splitIn') && <StickerSplitModal folder={tool === 'splitIn' ? folder : undefined} ownedStickerCount={custom.ownedStickerCount} onClose={() => setTool(null)} onSave={async (id, name, stickers) => {
       const cleanName = name.trim();
       await custom.saveGenerated(id, cleanName, stickers);
+      playEffect('save-complete');
       if (tool !== 'splitIn') setFolderId(null); // 폴더 안에서 분리하면 그 폴더에 머문다
     }} />}
     {tool === 'cutout' && <StickerCutoutModal folder={folder} onClose={() => setTool(null)} onSave={async (targetFolderId, name, stickers) => {
       const savedFolderId = await custom.saveGenerated(targetFolderId, name, stickers);
+      playEffect('save-complete');
       setFolderId(savedFolderId ?? targetFolderId ?? null);
     }} />}
     {/* 스티커는 편집기 스티커 보관함의 + 와 같은 이름 · 순서 · 아이콘(그곳의 '이미지 그대로 추가'는 폴더 안에서만 쓴다) */}
@@ -586,7 +594,7 @@ export default function DecorationStudioScreen({ compact = false, registerBackHa
     ]} />}
     {coverPages && <PdfCoverPagePicker name={coverPages.name} pages={coverPages.pages} limit={coverPages.limit} compact={compact}
       onCancel={() => { coverPages.resolve(null); setCoverPages(null); }} onDone={indexes => { coverPages.resolve(indexes); setCoverPages(null); }} />}
-    {coverEdit && <CoverEditModal key={coverEdit.id} item={coverEdit} compact={compact} onSave={cover => library.updateCover(coverEdit.id, cover)} onClose={() => setCoverEdit(null)} />}
+    {coverEdit && <CoverEditModal key={coverEdit.id} item={coverEdit} compact={compact} onSave={async cover => { const saved = await library.updateCover(coverEdit.id, cover); if (saved) playEffect('save-complete'); return saved; }} onClose={() => setCoverEdit(null)} />}
     {/* bodyKey: 방향을 바꾸면 자르기 틀을 그 비율로 처음부터 다시 잡는다(창은 닫았다 열지 않는다) */}
     {coverCrop && <PhotoCropper bodyKey={coverCrop.orientation} photo={coverCropPhoto(coverCrop.photo, COVER_PHOTO_RATIO[coverCrop.orientation])}
       fixedAspect={COVER_PHOTO_RATIO[coverCrop.orientation]} title="표지 사진 자르기"
@@ -598,16 +606,19 @@ export default function DecorationStudioScreen({ compact = false, registerBackHa
         </View>
       </View>}
       onCancel={() => { coverCrop.resolve(null); setCoverCrop(null); }} onApply={({ crop }) => { coverCrop.resolve({ crop, orientation: coverCrop.orientation }); setCoverCrop(null); }} />}
-    {pendingTape && <TapeCropper image={pendingTape.image} onCancel={() => { discardGeneratedMedia([pendingTape.image]).catch(() => {}); setPendingTape(null); }} onConfirm={({ crop, size, ratio }) => {
+    {pendingTape && <TapeCropper image={pendingTape.image} onCancel={() => { discardGeneratedMedia([pendingTape.image]).catch(() => {}); setPendingTape(null); }} onConfirm={async ({ crop, size, ratio }) => {
       const { src, mediaFileId, poster, name, width, height } = pendingTape.image;
       // 사진으로 만든 테이프는 고른 폴더(없으면 첫 폴더 · '내 테이프')에 담고 그 폴더를 연다
       try {
         setTapeFolderId(custom.addTape(pendingTape.folderId, { src, mediaFileId, poster, name, imageWidth: width, imageHeight: height, crop, size, pieceRatio: ratio }));
+        const saved = custom.whenSaved();
+        setPendingTape(null);
+        if (await saved) playEffect('save-complete');
       } catch (error) {
         discardGeneratedMedia([pendingTape.image]).catch(() => {});
         setShelfError({ kind: 'tape', message: error.message });
+        setPendingTape(null);
       }
-      setPendingTape(null);
     }} />}
     <ConfirmDialog open={Boolean(question)} title={asking.title} message={asking.message}
       confirmLabel="삭제" danger onCancel={() => setQuestion(null)} onConfirm={confirmRemoval} />
